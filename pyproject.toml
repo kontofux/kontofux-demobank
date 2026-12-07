@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kontofux-demobank"
+version = "0.1.0"
+description = "Local FinTS 3.0 PIN/TAN test server for developing Kontofux and kontofux-fints (demo data only)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["COPYING", "LICENSES/*.txt"]
+authors = [{ name = "The Kontofux contributors" }]
+keywords = ["fints", "hbci", "banking", "test-server"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Testing",
+    "Private :: Do Not Upload",
+]
+dependencies = []  # standard library only at runtime
+
+[project.urls]
+Homepage = "https://github.com/kontofux/kontofux-demobank"
+Source = "https://github.com/kontofux/kontofux-demobank"
+Issues = "https://github.com/kontofux/kontofux-demobank/issues"
+Changelog = "https://github.com/kontofux/kontofux-demobank/blob/main/CHANGELOG.md"
+
+[project.scripts]
+demobank = "demobank.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["demobank*"]
+
+# Development tools (CI runs ruff and mypy); the tests run with `python3 -m unittest`.
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # the declarative segment tables mirror the spec's rows; long lines are accepted
+
+[tool.mypy]
+strict = true
+packages = ["demobank"]

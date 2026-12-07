@@ -1,0 +1,20 @@
+version = 1
+SPDX-PackageName = "kontofux-demobank"
+SPDX-PackageDownloadLocation = "https://github.com/kontofux/kontofux-demobank"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025-2026 The Kontofux contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = "2014-2021 Coraline Ada Ehmke and Contributor Covenant contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Not covered: the examples transcribed from the FinTS specification
+# (tests/golden/spec_examples.txt, tests/golden/business_examples.txt) are
+# copyrighted by Die Deutsche Kreditwirtschaft and are not part of the
+# repository; developers keep them locally (CONTRIBUTING.md).

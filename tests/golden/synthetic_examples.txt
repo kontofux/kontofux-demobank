@@ -1,0 +1,71 @@
+# ref: synthetic, Bankparameter allgemein (HIBPA #3) with message size and timeouts
+# expect: none
+HIBPA:2:3:4+17+280:99912345+Demobank Neustadt+5+1+300+4096+30+600'
+
+# ref: synthetic, Dialogende (HKEND #1)
+# expect: none
+HKEND:6:1+DLG-2026-0042'
+
+# ref: synthetic, Identifikation (HKIDN #2) with a customer system ID
+# expect: none
+HKIDN:3:2+280:99912345+alice+DEMOSYS0001+1'
+
+# ref: synthetic, Verarbeitungsvorbereitung (HKVVB #3)
+# expect: none
+HKVVB:4:3+0+0+1+DEMOPRODUCT0001+1.4'
+
+# ref: synthetic, Kommunikationszugang (HIKOM #4): HTTPS without filter, TCP/IP with filter
+# expect: none
+HIKOM:5:4:3+280:99912345+1+3:https?://demobank.invalid/fints+2:192.0.2.17::MIM:1'
+
+# ref: synthetic, Rückmeldungen zu Segmenten (HIRMS #2) with Bezugsdatenelement
+# expect: none
+HIRMS:6:2:4+3010:3:Keine Umsaetze im Zeitraum.'
+
+# ref: synthetic, Rückmeldungen zur Gesamtnachricht (HIRMG #2), one code
+# expect: none
+HIRMG:2:2+0010::Nachricht entgegengenommen.'
+
+# ref: synthetic, Rückmeldungen zur Gesamtnachricht (HIRMG #2), two codes
+# expect: none
+HIRMG:2:2+3060::Bitte beachten Sie die Hinweise.+0010::Nachricht entgegengenommen.'
+
+# ref: synthetic, Sicherheitsverfahren (HISHV #3) with two procedures
+# expect: none
+HISHV:7:3:4+J+PIN:1:2+RAH:10'
+
+# ref: synthetic, Signaturabschluss (HNSHA #2) with PIN and TAN
+# expect: none
+HNSHA:5:2+7781203++47115:820613'
+
+# ref: synthetic, Signaturabschluss (HNSHA #2) with PIN only
+# expect: none
+HNSHA:9:2+7781204++47115'
+
+# ref: synthetic, Nachrichtenkopf (HNHBK #3) of a bank message with Bezugsnachricht
+# expect: none
+HNHBK:1:3+000000000512+300+DLG-2026-0042+7+DLG-2026-0042:7'
+
+# ref: synthetic, HKTAN #6 process 4 in a dialog initialisation
+# expect: none
+HKTAN:4:6+4+HKIDN'
+
+# ref: synthetic, HKTAN #6 process 2 with Auftragsreferenz
+# expect: none
+HKTAN:3:6+2++++ORDER-0815+N'
+
+# ref: synthetic, PIN/TAN-spezifische Informationen (HIPINS #1)
+# expect: none
+HIPINS:6:1:4+3+1+0+5:20:6:Anmeldename:Kundennummer:HKSAL:N:HKKAZ:N:HKCCS:J:HKTAN:N'
+
+# ref: synthetic, Signaturkopf (HNSHK #4) of the two-step procedure 912
+# expect: none
+HNSHK:2:4+PIN:2+912+7781203+1+1+1::DEMOSYS0001+1+1:20261207:093015+1:999:1+6:10:16+280:99912345:alice:S:0:0'
+
+# ref: synthetic, HIKOM #4 with a filter on HTTPS, which the data dictionary allows only for Kommunikationsdienst 2
+# expect: DE-02
+HIKOM:5:4:3+280:99912345+1+3:https?://demobank.invalid/fints::B64:1'
+
+# ref: synthetic, HIPINS #1 without the Sicherheitsklasse of its parameter header
+# expect: DE-01, DE-06, DE-09
+HIPINS:6:1:4+3+1+5:20:6:Anmeldename:Kundennummer:HKSAL:N:HKCCS:J'

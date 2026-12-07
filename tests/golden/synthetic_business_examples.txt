@@ -1,0 +1,15 @@
+# ref: synthetic, HKCAZ #1 for a period, without Aufsetzpunkt
+# expect: none
+HKCAZ:3:1+DE40999543210001000002:DEMODEFFXXX:::280:+urn?:iso?:std?:iso?:20022?:tech?:xsd?:camt.052.001.08+N+20261101+20261130'
+
+# ref: synthetic, HKCAZ #1 for all accounts, open-ended, with a maximum number of entries
+# expect: none
+HKCAZ:3:1+DE14999123450001234567:DEMODEFFXXX:::280+urn?:iso?:std?:iso?:20022?:tech?:xsd?:camt.052.001.08+J+20261115++50'
+
+# ref: synthetic, HKCAZ #1 follow-up request with Aufsetzpunkt
+# expect: none
+HKCAZ:4:1+DE14999123450001234567:DEMODEFFXXX:::280:+urn?:iso?:std?:iso?:20022?:tech?:xsd?:camt.052.001.08+N+20261115++50+CAZ-PAGE-0002'
+
+# ref: synthetic, HKCAZ #1 naming two camt versions
+# expect: none
+HKCAZ:3:1+DE40999543210001000002:DEMODEFFXXX:::280+urn?:iso?:std?:iso?:20022?:tech?:xsd?:camt.052.001.08:urn?:iso?:std?:iso?:20022?:tech?:xsd?:camt.052.001.02+N'

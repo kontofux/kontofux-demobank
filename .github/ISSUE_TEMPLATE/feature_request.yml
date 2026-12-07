@@ -1,0 +1,23 @@
+name: Feature request
+description: A business transaction, scenario or diagnostic the demo bank should support.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to test
+      description: The client behaviour you need to exercise and why the current scenarios do not cover it.
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Specification
+      description: The FinTS documents and sections that define the behaviour (segments, versions, return codes).
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Proposed configuration
+      description: How the scenario could be triggered from `demobank.toml`, if you have an idea.

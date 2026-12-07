@@ -1,0 +1,5 @@
+# The sdist carries everything needed to run and test the server from source.
+include CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md REUSE.toml demobank.toml requirements-dev.txt
+recursive-include LICENSES *.txt
+recursive-include docs *.md
+recursive-include tests *.py *.txt *.xsd

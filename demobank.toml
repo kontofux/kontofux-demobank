@@ -1,0 +1,242 @@
+# Kontofux demo bank: demo data and scenarios.
+#
+# Everything the server reacts to is configured here. See README.md
+# ("Demo data and scenarios") for every key. All names, IBANs, PINs and TANs
+# are fictitious. Amounts are strings ("12.50"); booking days are relative to
+# the server's day (0 = today, -3 = three days ago).
+#
+# Bank codes starting with 9 are outside the Bundesbank clearing areas 1-8,
+# so no real bank uses them; IBANs are derived with valid check digits.
+
+[server]
+listen = "127.0.0.1:3443"     # loopback only by default
+state_dir = "var"             # TLS files and traces (git-ignored)
+# today = "2026-12-04"        # fix the server's date for reproducible runs
+dialog_timeout_s = 300
+trace_keep = 200
+
+# --------------------------------------------------------------------------
+[[bank]]
+id = "demo"                    # URL: https://localhost:3443/fints/demo
+name = "Kontofux Demobank"
+bank_code = "99912345"
+bic = "DEMODEFFXXX"
+bpd_version = 1
+upd_version = 1
+registered_products = ["*"]    # FinTS product IDs allowed; ["*"] = any
+vop = true                     # offer Verification of Payee (HKVPP/HKVPA)
+vop_required = false           # true: payments without HKVPP are refused (9076)
+vop_report = "deg"             # "deg" or "pain002" (if the client lists pain.002.001.10)
+instant_limit = "1000"
+pin_attempts = 3
+
+  [[bank.tan_method]]
+  function = "921"
+  name = "Demo-TAN (Text)"
+  kind = "text"
+
+  [[bank.tan_method]]
+  function = "946"
+  name = "Demo-App (decoupled)"
+  kind = "decoupled"
+
+  [[bank.payee]]               # Verification of Payee: who really owns an IBAN
+  iban = "DE67999543210001000001"
+  name = "Stadtwerke Musterstadt"
+
+  [[bank.payee]]
+  iban = "DE40999543210001000002"
+  name = "Erika Mustermann"
+
+  [[bank.payee]]
+  iban = "DE13999543210001000003"
+  name = "Max Mustermann GmbH"
+  vop = "pending"              # the name check stays pending for 1 poll
+  pending_polls = 1
+
+  [[bank.payee]]
+  iban = "DE83999543210001000004"
+  name = "Unerreichbar AG"
+  vop = "unavailable"          # result RVNA (no answer from the payee's bank)
+
+  # --- alice: the standard user (text TAN or decoupled, SCA at first login) ---
+  [[bank.user]]
+  login = "alice"
+  name = "Alice Demo"
+  pin = "12345"
+  tan = "123456"
+  tan_methods = ["921", "946"]
+
+    [[bank.user.tan_medium]]
+    name = "Alice Handy"
+    kind = "M"
+    phone_masked = "+49 *** ****123"
+
+    [[bank.user.account]]
+    number = "1234567"
+    name = "Girokonto"
+    balance = "1520.33"
+    limit = "1000"
+    page_size = 5              # statements come in pages of 5 (touchdown)
+
+      [[bank.user.account.booking]]
+      day = -40
+      amount = "2450.00"
+      name = "Arbeitgeber Demo GmbH"
+      iban = "DE56999543210001000005"
+      purpose = "Gehalt Oktober"
+
+      [[bank.user.account.booking]]
+      day = -35
+      amount = "-850.00"
+      name = "Wohnbau Demo eG"
+      iban = "DE29999543210001000006"
+      purpose = "Miete November"
+
+      [[bank.user.account.booking]]
+      day = -20
+      amount = "-63.45"
+      name = "Stadtwerke Musterstadt"
+      iban = "DE67999543210001000001"
+      purpose = "Abschlag Strom 11/2026"
+
+      [[bank.user.account.booking]]
+      day = -12
+      amount = "-42.99"
+      name = "Online-Shop Demo"
+      iban = "DE02999543210001000007"
+      purpose = "Bestellung 4711"
+
+      [[bank.user.account.booking]]
+      day = -10
+      amount = "2450.00"
+      name = "Arbeitgeber Demo GmbH"
+      iban = "DE56999543210001000005"
+      purpose = "Gehalt November"
+
+      [[bank.user.account.booking]]
+      day = -5
+      amount = "-850.00"
+      name = "Wohnbau Demo eG"
+      iban = "DE29999543210001000006"
+      purpose = "Miete Dezember"
+
+      [[bank.user.account.booking]]
+      day = -3
+      amount = "-23.80"
+      name = "Bäckerei Müller & Söhne"
+      iban = "DE02999543210001000007"
+      purpose = "Kartenzahlung"
+
+      [[bank.user.account.booking]]
+      day = -1
+      amount = "-120.00"
+      name = "Erika Mustermann"
+      iban = "DE40999543210001000002"
+      purpose = "Geschenk"
+
+      [[bank.user.account.booking]]
+      day = 1
+      amount = "-15.00"
+      name = "Streaming Demo"
+      iban = "DE02999543210001000007"
+      purpose = "Abo Dezember"
+      booked = false           # pending entry (camt.052 status PDNG)
+
+    [[bank.user.account]]
+    number = "1234568"
+    name = "Tagesgeld"
+    type = 10
+    balance = "5000.00"
+
+  # --- bob: decoupled approval that stays pending for 2 status queries ---
+  [[bank.user]]
+  login = "bob"
+  name = "Bob Demo"
+  pin = "12345"
+  tan_methods = ["946"]
+  decoupled = { pending_polls = 2, outcome = "approved" }
+
+    [[bank.user.account]]
+    number = "2345678"
+    balance = "300.00"
+
+  # --- carol: SCA at every login, small payments below 30 EUR need no TAN ---
+  [[bank.user]]
+  login = "carol"
+  name = "Carol Demo"
+  pin = "12345"
+  tan_methods = ["921"]
+  sca_on_login = "always"
+  exempt_below = "30"
+
+    [[bank.user.account]]
+    number = "3456789"
+    balance = "800.00"
+
+  # --- dave: PIN is locked (every login fails with 9930) ---
+  [[bank.user]]
+  login = "dave"
+  name = "Dave Demo"
+  pin = "12345"
+  locked = true
+
+  # --- erin: dialogs time out after 2 messages; decoupled approvals are rejected ---
+  [[bank.user]]
+  login = "erin"
+  name = "Erin Demo"
+  pin = "12345"
+  tan_methods = ["921", "946"]
+  expire_after_messages = 2
+  decoupled = { pending_polls = 0, outcome = "rejected" }
+
+    [[bank.user.account]]
+    number = "4567890"
+    balance = "100.00"
+
+  # --- faults: return codes or transport failures injected deterministically ---
+  [[bank.fault]]
+  user = "erin"
+  segment = "HKSAL"            # erin's first balance query fails with 9010
+  occurrence = 1               # 0 = every time
+  code = "9010"
+  text = "Saldenabfrage derzeit nicht möglich (Demo-Fehler)"
+
+  # [[bank.fault]]             # e.g. the third message of anyone gets HTTP 503
+  # occurrence = 3
+  # http_status = 503
+
+# --------------------------------------------------------------------------
+# A second, more conservative bank profile: HKTAN #6 only, MT940 only,
+# no Verification of Payee, signed responses.
+[[bank]]
+id = "legacy"
+name = "Demobank Klassik"
+bank_code = "99987654"
+bic = "DEMODEKLXXX"
+vop = false
+sign_responses = true
+offer = { HKTAN = [6], HKSAL = [7], HKSPA = [1], HKKAZ = [7], HKCCS = [1], HKTAB = [5] }
+
+  [[bank.tan_method]]
+  function = "912"
+  name = "Demo-TAN klassisch"
+  kind = "text"
+
+  [[bank.user]]
+  login = "kim"
+  name = "Kim Klassik"
+  pin = "12345"
+  tan_methods = ["912"]
+
+    [[bank.user.account]]
+    number = "1234567"
+    iban = "DE48999876540001234567"
+    balance = "250.00"
+
+      [[bank.user.account.booking]]
+      day = -2
+      amount = "-9.99"
+      name = "Online-Shop Demo"
+      iban = "DE02999543210001000007"
+      purpose = "Bestellung 0815"

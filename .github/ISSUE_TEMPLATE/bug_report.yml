@@ -1,0 +1,36 @@
+name: Bug report
+description: The demo bank behaves differently from the FinTS specification or its documentation.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use only the fictitious data of `demobank.toml`. Never post credentials, real IBANs or traces of a real bank dialog.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The request, the answer you got (return codes) and the trace excerpt (`python3 -m demobank trace show <id>`).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the specification says
+      description: The expected behaviour, with the document and section (for example `[Formals] B.7.4`).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The configuration (if changed), the client and the steps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Commit or release, and `python3 --version`.
+    validations:
+      required: true
