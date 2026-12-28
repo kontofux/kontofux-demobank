@@ -1,5 +1,5 @@
 # Development and CI tools (not needed at run time). Dependabot keeps them current.
 build==1.6.1
-mypy==2.4.1
+mypy==2.5.0
 reuse==6.3.0
-ruff==0.17.6
+ruff==0.17.8
